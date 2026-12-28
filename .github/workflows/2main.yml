@@ -1,0 +1,34 @@
+name: Build Kursor Mod
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: kursor # Hapus baris ini jika build.gradle berada langsung di root repositori
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin # Sesuaikan java-version dengan kebutuhan di build.gradle
+          java-version: "21"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v6
+
+      - name: Build project
+        run: gradle build # Ganti menjadi ./gradlew build jika Gradle Wrapper tersedia di proyek
